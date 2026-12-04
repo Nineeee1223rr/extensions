@@ -1,0 +1,8 @@
+name: prettier-debug
+on: push
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch origin patch-1 && git checkout patch-1 && npx -y prettier@3.5.3 --write extensions/model-context-protocol-registry/src/registries/builtin/entries.ts; git diff | head -80
